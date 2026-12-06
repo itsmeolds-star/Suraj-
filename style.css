@@ -57,7 +57,7 @@ section { padding: 100px 0; }
   padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 700; margin-bottom: 20px;
 }
 h1, h2 { font-family: "Playfair Display", serif; line-height: 1.12; letter-spacing: -1px; }
-h1 { font-size: clamp(3rem, 6vw, 5.2rem); max-width: 680px; }
+h1 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); max-width: 680px; }
 h1 span { color: var(--pink-dark); }
 .hero-copy { color: var(--muted); max-width: 530px; margin: 22px 0 30px; font-size: 1.05rem; }
 .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -91,30 +91,48 @@ h1 span { color: var(--pink-dark); }
 .stat span { color: var(--muted); font-size: .88rem; }
 
 .soft-section { background: #fff2f7; }
-.cards, .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .card {
   background: white; padding: 28px; border: 1px solid var(--line); border-radius: 22px;
   box-shadow: 0 10px 35px rgba(166,72,117,.06); transition: .25s;
 }
-.card:hover, .project:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+.card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
 .card-icon {
   width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px;
   background: var(--pink-light); color: var(--pink-dark); font-size: 1.45rem; margin-bottom: 20px;
 }
 .card h3 { margin-bottom: 9px; font-size: 1.12rem; }
-.card p, .project-info p { color: var(--muted); font-size: .94rem; }
-.project {
-  overflow: hidden; border-radius: 22px; background: white; border: 1px solid var(--line);
-  box-shadow: 0 10px 35px rgba(166,72,117,.06); transition: .25s;
+.card p { color: var(--muted); font-size: .94rem; }
+
+/* MP4 Upload Box */
+.upload-box {
+  max-width: 720px; margin: 0 auto; background: white;
+  border: 2px dashed var(--pink); border-radius: 26px; padding: 36px;
+  text-align: center; box-shadow: 0 10px 35px rgba(166,72,117,.06);
 }
-.project-cover { height: 190px; display: grid; place-items: center; color: white; font-size: 2.8rem; }
-.cover-one { background: linear-gradient(135deg, #f08ab6, #f8c3d9); }
-.cover-two { background: linear-gradient(135deg, #bd82c8, #f1b8d6); }
-.cover-three { background: linear-gradient(135deg, #e58e9e, #f8c6c9); }
-.project-info { padding: 22px; }
-.project-info h3 { margin-bottom: 6px; }
-.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
-.tag { background: var(--pink-light); color: var(--pink-dark); padding: 5px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.upload-label {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; padding: 20px; border-radius: 18px; transition: .2s;
+}
+.upload-label:hover { background: var(--pink-light); }
+.upload-icon { font-size: 2.6rem; }
+.upload-label strong { font-size: 1.15rem; color: var(--pink-dark); }
+.upload-hint { color: var(--muted); font-size: .9rem; }
+.video-preview-wrap { margin-top: 22px; }
+.video-preview-wrap video {
+  width: 100%; max-height: 420px; border-radius: 18px;
+  background: #000; box-shadow: var(--shadow);
+}
+.video-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-top: 14px; flex-wrap: wrap;
+}
+#videoFileName { font-weight: 600; color: var(--ink); font-size: .92rem; word-break: break-all; }
+.remove-btn {
+  background: var(--pink-light); color: var(--pink-dark); border: 0;
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; cursor: pointer;
+}
+.remove-btn:hover { background: var(--pink); color: white; }
 
 .contact-box {
   background: linear-gradient(135deg, #f8a8c9, #e66fa6); color: white;
@@ -146,12 +164,13 @@ footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .9
   .portrait-wrap { width: min(300px, 85%); }
   .float-note { right: -12px; }
   .about-art { min-height: 250px; }
-  .cards, .project-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 540px) {
   section { padding: 75px 0; }
-  .cards, .project-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
   .contact-box { padding: 38px 22px; }
+  .upload-box { padding: 24px 18px; }
   .stats { justify-content: center; gap: 24px; }
   .about-text { text-align: center; }
   .about-text .stats { text-align: center; }
