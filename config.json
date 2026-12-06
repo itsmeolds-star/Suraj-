@@ -1,0 +1,7 @@
+{
+  "name": "Suraj",
+  "title": "Personal Portfolio",
+  "theme": "pink",
+  "email": "suraj@example.com",
+  "navigation": ["Home", "About", "Skills", "Projects", "Contact"]
+}
